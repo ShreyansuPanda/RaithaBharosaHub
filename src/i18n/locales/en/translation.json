@@ -1,0 +1,44 @@
+{
+  "app_name": "Raitha-Bharosa Hub",
+  "onboarding": {
+    "welcome": "Welcome to Raitha-Bharosa Hub",
+    "select_language": "Select Your Language",
+    "enter_name": "What is your name?",
+    "select_crop": "Choose your primary crop",
+    "select_soil": "What is your soil type?",
+    "irrigation_type": "Irrigation Type",
+    "village": "Your Village",
+    "land_size": "Land Size (Acres)",
+    "finish": "Start Farming"
+  },
+  "dashboard": {
+    "sowing_index": "Sowing Index",
+    "recommendation": "Today's Recommendation",
+    "weather": "Weather Conditions",
+    "soil_health": "Soil Health",
+    "ai_insights": "AI Insights",
+    "farming_history": "Farming History",
+    "account": "Account"
+  },
+  "crops": {
+    "paddy": "Paddy",
+    "sugarcane": "Sugarcane",
+    "ragi": "Ragi",
+    "maize": "Maize",
+    "wheat": "Wheat",
+    "tomato": "Tomato"
+  },
+  "soil": {
+    "clay": "Clay",
+    "sandy": "Sandy",
+    "loamy": "Loamy",
+    "black": "Black Soil",
+    "red": "Red Soil"
+  },
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "next": "Next",
+    "back": "Back"
+  }
+}

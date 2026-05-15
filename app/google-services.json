@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "968192270372",
+    "project_id": "raitha-bharosa-hub-96803",
+    "storage_bucket": "raitha-bharosa-hub-96803.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:968192270372:android:e70c4d7f4c63c2bff6b8b1",
+        "android_client_info": {
+          "package_name": "com.mindmatrix.raitha"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDu1dLoRW8UKYL5s8QebYuhpNRkQDDUK3s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,73 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() { return request.auth != null; }
+    function isOwner(userId) { return isSignedIn() && request.auth.uid == userId; }
+    function isValidId(id) { return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\\\-]+$'); }
+    function validCrop(crop) { return crop in ['paddy', 'sugarcane', 'ragi', 'maize', 'wheat', 'tomato']; }
+    function validSoil(soil) { return soil in ['clay', 'sandy', 'loamy', 'black', 'red']; }
+
+    match /users/{userId} {
+      function isValidUser(data) {
+        return data.keys().hasOnly(['uid', 'name', 'language', 'cropType', 'soilType', 'village', 'landSize', 'irrigationType', 'updatedAt', 'createdAt']) &&
+               data.name is string && data.name.size() > 0 && data.name.size() <= 100 &&
+               data.language in ['en', 'kn'] &&
+               data.uid == request.auth.uid &&
+               validCrop(data.cropType) &&
+               validSoil(data.soilType) &&
+               data.village is string && data.village.size() <= 120 &&
+               data.landSize is number && data.landSize >= 0 && data.landSize <= 10000 &&
+               (!('irrigationType' in data.keys()) || data.irrigationType is string) &&
+               (!('updatedAt' in data.keys()) || data.updatedAt == request.time) &&
+               (!('createdAt' in data.keys()) || data.createdAt == request.time);
+      }
+
+      allow get: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidUser(request.resource.data);
+      allow update: if isOwner(userId) &&
+                    request.resource.data.uid == resource.data.uid &&
+                    isValidUser(request.resource.data);
+    }
+
+    match /users/{userId}/soil_records/{recordId} {
+      function isValidSoilRecord(data) {
+        return data.keys().hasOnly(['userId', 'nitrogen', 'phosphorus', 'potassium', 'ph', 'moisture', 'recordedAt']) &&
+               data.userId == request.auth.uid &&
+               data.nitrogen is number && data.nitrogen >= 0 && data.nitrogen <= 500 &&
+               data.phosphorus is number && data.phosphorus >= 0 && data.phosphorus <= 500 &&
+               data.potassium is number && data.potassium >= 0 && data.potassium <= 500 &&
+               data.ph is number && data.ph >= 0 && data.ph <= 14 &&
+               data.moisture is number && data.moisture >= 0 && data.moisture <= 100 &&
+               data.recordedAt == request.time;
+      }
+
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidId(recordId) && isValidSoilRecord(request.resource.data);
+      allow update: if false;
+      allow delete: if isOwner(userId);
+    }
+
+    match /users/{userId}/farming_logs/{logId} {
+      function isValidLog(data) {
+        return data.keys().hasOnly(['userId', 'activity', 'crop', 'date', 'notes', 'yieldEstimation']) &&
+               data.userId == request.auth.uid &&
+               data.activity is string && data.activity.size() > 0 && data.activity.size() <= 500 &&
+               validCrop(data.crop) &&
+               data.date == request.time &&
+               data.notes is string && data.notes.size() <= 1000 &&
+               (!('yieldEstimation' in data.keys()) || data.yieldEstimation == null || data.yieldEstimation is number);
+      }
+
+      allow list: if isOwner(userId);
+      allow get: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidId(logId) && isValidLog(request.resource.data);
+      allow update: if false;
+      allow delete: if isOwner(userId);
+    }
+  }
+}

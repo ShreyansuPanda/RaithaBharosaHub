@@ -1,0 +1,6 @@
+{
+  "name": "Raitha-Bharosa Hub",
+  "description": "AI-Powered Smart Sowing Assistant for Indian Farmers. Real-time crop recommendations, weather alerts, and soil health monitoring with Kannada support.",
+  "requestFramePermissions": ["geolocation", "microphone"],
+  "majorCapabilities": ["AI Recommendations", "Offline Support", "Multilingual"]
+}

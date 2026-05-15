@@ -1,0 +1,63 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Farmer profile data",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "name": { "type": "string" },
+        "language": { "type": "string", "enum": ["en", "kn"] },
+        "cropType": { "type": "string" },
+        "landSize": { "type": "number" },
+        "soilType": { "type": "string" },
+        "irrigationType": { "type": "string" },
+        "village": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "name", "language"]
+    },
+    "SoilRecord": {
+      "title": "Soil Record",
+      "description": "Nutrient levels for a field",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "nitrogen": { "type": "number" },
+        "phosphorus": { "type": "number" },
+        "potassium": { "type": "number" },
+        "ph": { "type": "number" },
+        "moisture": { "type": "number" },
+        "recordedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "nitrogen", "phosphorus", "potassium", "moisture"]
+    },
+    "FarmingLog": {
+      "title": "Farming Log",
+      "description": "History of activities taken",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "activity": { "type": "string" },
+        "crop": { "type": "string" },
+        "date": { "type": "string", "format": "date-time" },
+        "notes": { "type": "string" },
+        "yieldEstimation": { "type": "number" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Stores individual farmer profiles"
+    },
+    "/users/{userId}/soil_records/{recordId}": {
+      "schema": "SoilRecord",
+      "description": "History of soil health inputs"
+    },
+    "/users/{userId}/farming_logs/{logId}": {
+      "schema": "FarmingLog",
+      "description": "History of actions taken by the farmer"
+    }
+  }
+}
